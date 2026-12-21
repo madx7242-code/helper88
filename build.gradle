@@ -1,29 +1,4 @@
+
 plugins {
-    id 'com.android.application' version '8.2.1' apply false
-}
-
-android {
-    namespace 'com.example.wallpaper'
-    compileSdk 28
-
-    defaultConfig {
-        applicationId "com.example.wallpaper"
-        minSdk 28
-        targetSdk 28
-        versionCode 1
-        versionName "1.0"
-    }
-
-    buildTypes {
-        release {
-            minifyEnabled false
-            // Sign with debug keystore for local ADB install, or configure your own signingConfig.
-            signingConfig signingConfigs.debug
-        }
-    }
-
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
-    }
+    id 'com.android.application' version '8.6.1' apply false
 }
