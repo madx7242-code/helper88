@@ -6,7 +6,7 @@ plugins {
 android {
     namespace 'com.example.wallpaper'
     compileSdk 35
-
+    
     defaultConfig {
         applicationId 'com.example.wallpaper'
         minSdk 28
