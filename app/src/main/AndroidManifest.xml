@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.wallpaper"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk
+        android:minSdkVersion="28"
+        android:targetSdkVersion="28" />
+
+    <!-- Required to call WallpaperManager.setBitmap() -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+
+    <!-- Required to read /sdcard/Download/ffopt_wallpaper.png on Android 9 Pie -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <application
+        android:allowBackup="false"
+        android:label="WallpaperHelper"
+        android:supportsRtl="false">
+
+        <!--
+            exported="false": accepts explicit broadcasts from ADB shell (UID 2000)
+            and own app only. No Launcher activity, no UI, no background service.
+        -->
+        <receiver
+            android:name=".WallpaperReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.example.wallpaper.SET" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>
